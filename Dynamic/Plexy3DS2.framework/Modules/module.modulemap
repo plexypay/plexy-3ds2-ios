@@ -1,0 +1,6 @@
+framework module Plexy3DS2 {
+  umbrella header "Plexy3DS2.h"
+
+  export *
+  module * { export * }
+}

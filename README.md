@@ -1,6 +1,6 @@
 # 3DS2 iOS SDK
 
-With this SDK, you can accept 3D Secure 2.0 payments via Adyen.
+With this SDK, you can accept 3D Secure 2.0 payments via Plexy.
 
 ## Installation
 
@@ -8,25 +8,25 @@ The SDK is available via [CocoaPods](http://cocoapods.org), [Carthage](https://g
 
 ### CocoaPods
 
-1. Add `pod 'Adyen3DS2'` to your `Podfile`.
+1. Add `pod 'Plexy3DS2'` to your `Podfile`.
 2. Run `pod install`.
 
 ### Carthage
 
-1. Add `github "adyen/adyen-3ds2-ios"` to your `Cartfile`.
+1. Add `github "plexy/plexy-3ds2-ios"` to your `Cartfile`.
 2. Run `carthage update`.
 3. Link the framework with your target as described in [Carthage Readme](https://github.com/Carthage/Carthage#adding-frameworks-to-an-application).
 
 ### Dynamic Framework
 
-Drag the dynamic `Adyen3DS2.framework` to the `Embedded Binaries` section in your general target settings. Select "Copy items if needed" when asked.
+Drag the dynamic `Plexy3DS2.framework` to the `Embedded Binaries` section in your general target settings. Select "Copy items if needed" when asked.
 
 ### Static Framework
 
 1. In Xcode, select "File" and then "Add Files to...".
-2. Select the static `Adyen3DS2.framework` and check "Copy items if needed", then select "Add".
+2. Select the static `Plexy3DS2.framework` and check "Copy items if needed", then select "Add".
 3. In Xcode, select "File" and then "Add Files to...".
-4. Select `Adyen3DS2.bundle` inside `Adyen3DS2.framework` and check "Copy items if needed", then select "Add".
+4. Select `Plexy3DS2.bundle` inside `Plexy3DS2.framework` and check "Copy items if needed", then select "Add".
 
 ## Usage
 
@@ -36,8 +36,8 @@ First, create an instance of `ADYServiceParameters` with the additional data ret
 Then, use the class method on `ADYService` to create a new service. This service can be used to create a new transaction.
 ```objc
 ADYServiceParameters *parameters = [ADYServiceParameters new];
-[parameters setDirectoryServerIdentifier:...]; // Retrieved from Adyen.
-[parameters setDirectoryServerPublicKey:...]; // Retrieved from Adyen.
+[parameters setDirectoryServerIdentifier:...]; // Retrieved from Plexy.
+[parameters setDirectoryServerPublicKey:...]; // Retrieved from Plexy.
 
 [ADYService serviceWithParameters:parameters appearanceConfiguration:nil completionHandler:^(ADYService *service) {
     NSError *error = nil;
@@ -60,7 +60,7 @@ Use the `transaction`'s `authenticationRequestParameters` in your call to `/auth
 In case a challenge is required, create an instance of `ADYChallengeParameters` with values from the additional data retrieved from your call to `/authorise3ds2`.
 
 ```objc
-NSDictionary *additionalData = ...; // Retrieved from Adyen.
+NSDictionary *additionalData = ...; // Retrieved from Plexy.
 ADYChallengeParameters *parameters = [ADYChallengeParameters challengeParametersWithServerTransactionIdentifier:additionalData[@"threeds2.threeDS2ResponseData.threeDSServerTransID"]
                                                                                        ACSTransactionIdentifier:additionalData[@"threeds2.threeDS2ResponseData.acsTransID"]
                                                                                              ACSReferenceNumber:additionalData[@"threeds2.threeDS2ResponseData.acsReferenceNumber"]
@@ -97,10 +97,10 @@ ADYAppearanceConfiguration *appearanceConfiguration = [ADYAppearanceConfiguratio
 
 ## See also
 
- * [Complete Documentation](https://docs.adyen.com/classic-integration/3d-secure-2-classic-integration/ios-sdk-integration/)
+ * [Complete Documentation](https://docs.plexy.com/classic-integration/3d-secure-2-classic-integration/ios-sdk-integration/)
 
- * [SDK Reference](https://adyen.github.io/adyen-3ds2-ios/Docs/index.html)
+ * [SDK Reference](https://plexy.github.io/plexy-3ds2-ios/Docs/index.html)
 
 ## License
 
-This SDK is available under the Apache License, Version 2.0. For more information, see the [LICENSE](https://github.com/Adyen/adyen-3ds2-ios/blob/master/LICENSE) file.
+This SDK is available under the Apache License, Version 2.0. For more information, see the [LICENSE](https://github.com/Plexy/plexy-3ds2-ios/blob/master/LICENSE) file.
